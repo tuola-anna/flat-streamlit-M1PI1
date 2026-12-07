@@ -1,0 +1,46 @@
+name: Deploy to Streamlit Cloud
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify model files
+        run: |
+          if [ ! -f models/saved/best_pipeline.pkl ]; then
+            echo "Error: models/saved/best_pipeline.pkl not found"
+            exit 1
+          fi
+          if [ ! -f models/saved/smearing_factor.npy ]; then
+            echo "Error: models/saved/smearing_factor.npy not found"
+            exit 1
+          fi
+          if [ ! -f data/unique_values.json ]; then
+            echo "Error: data/unique_values.json not found"
+            exit 1
+          fi
+
+      - name: Build test
+        run: |
+          python -c "import app"

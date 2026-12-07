@@ -349,7 +349,7 @@ def main():
                 help="Число комнат в квартире",
                 key="num_rooms",
             )
-            renovation = st.select(
+            renovation = st.selectbox(
                 "Ремонт",
                 options=RENOVATION_LABELS,
                 index=1,

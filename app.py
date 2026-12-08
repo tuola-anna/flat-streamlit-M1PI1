@@ -224,7 +224,7 @@ def validate_params(params):
 
 def main():
     st.set_page_config(
-        page_title="Прогноз цены квартиры",
+        page_title="Прогноз стоимости жилья",
         page_icon=":material/home:",
         layout="wide",
         initial_sidebar_state="expanded",
